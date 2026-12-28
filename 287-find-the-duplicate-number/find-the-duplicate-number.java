@@ -1,25 +1,18 @@
 class Solution {
     public int findDuplicate(int[] nums) {
-        int i = 0;
-        int ans=0;
-        while (i < nums.length) {
-            int j = nums[i] - 1;
-            if (nums[i] != nums[j]) {
-                int temp = nums[i];
-                nums[i] = nums[j];
-                nums[j] = temp;
-            } else {
-                i++;
-            }
+        int slow = 0;
+        int fast = 0;
+
+        do {
+            slow = nums[slow];
+            fast = nums[nums[fast]];
+        } while (slow != fast);
+
+        slow = 0;
+        while (slow != fast) {
+            slow = nums[slow];
+            fast = nums[fast];
         }
-        for(int k=0;k<nums.length;k++){
-            if(nums[k]!=k+1){
-                ans=nums[k];
-                break;
-            }else{
-                continue;
-            }
-        }
-        return ans;
+        return fast;
     }
 }
